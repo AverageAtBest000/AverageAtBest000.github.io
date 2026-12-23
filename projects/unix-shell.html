@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unix shell | Octavio Gamez</title>
+  <meta name="description" content="A minimal Unix shell in C with raw terminal input, tab completion and signal handling.">
+  <meta property="og:title" content="Unix shell | Octavio Gamez">
+  <meta property="og:description" content="A minimal Unix shell in C with raw terminal input, tab completion and signal handling.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="title">
+  <header class="top">
+    <a class="home-link" href="../index.html">Octavio Gamez</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../art.html">Art</a>
+      <a href="../index.html#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <div>
+    <h1>Unix shell</h1>
+    <p>A small Linux shell in C that handles the terminal one keystroke at a time.</p>
+    <p class="meta">C, POSIX, CMake. 2026. <a href="https://github.com/AverageAtBest000/UnixShell">Code on GitHub</a></p>
+  </div>
+</div>
+<main id="main">
+<article>
+  <p class="todo draft">Draft for you to check. I wrote this page from your public repo. Put it in your own words, then delete this box.</p>
+  <figure>
+    <ol class="flow">
+      <li><b>Read a byte</b>Each key arrives the moment it’s pressed.</li>
+      <li><b>Handle the key</b>Tab, Backspace, Ctrl+C and Ctrl+D have their own code.</li>
+      <li><b>Split the line</b>Enter turns the text into a command and its arguments.</li>
+      <li><b>Check built-ins</b><code>cd</code> and <code>exit</code> run inside the shell.</li>
+      <li class="normal"><b>Run the program</b><code>fork</code>, <code>execvp</code>, then wait for it to finish.</li>
+    </ol>
+    <figcaption>From keypress to program. In the light green steps the shell controls the terminal. In the last step it hands the terminal back in its original mode, then takes it again when the program ends.</figcaption>
+  </figure>
+  <section class="split">
+    <h2>The problem</h2>
+    <div>
+      <p>A shell looks simple until you write one. It has to share a terminal with the programs it starts, survive the Ctrl+C that stops them, and be ready for the next command.</p>
+      <p><span class="todo">Say why you wanted to build it.</span></p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>What I did</h2>
+    <div>
+      <p>I wrote the input loop, tokenizer, command execution, built-ins and file path completion. Programs run in a child process while the shell waits for them.</p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>One hard decision</h2>
+    <div>
+      <p>By default the terminal collects a whole line before the shell sees it, so Tab can’t complete anything. I switched that off and read each byte as it’s typed. The cost is that echo, Backspace, Ctrl+C and Ctrl+D stop working until you write them yourself.</p>
+      <p><span class="todo">Add a bug this caused and how you found it.</span></p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>The result</h2>
+    <div>
+      <p>It runs programs with arguments, changes directory and completes file paths in the current folder. Pipes, command chaining and variables are next.</p>
+    </div>
+  </section>
+  <p class="next">Next: <a href="bumblebee-intake.html">Bumblebee intake</a></p>
+</article>
+</main>
+
+<footer id="contact">
+  <h2>Get in touch</h2>
+  <p class="lead" style="margin-top:16px">Email is the best way to reach me.</p>
+  <ul>
+    <!-- Put your address in both places. Keep your phone number and home address off the site. -->
+    <li><a href="mailto:octaviogamez466@gmail.com">octaviogamez466@gmail.com</a></li>
+    <li><a href="https://github.com/AverageAtBest000">GitHub</a></li>
+    <li><a href="#contact"><span class="todo">Link your résumé PDF</span></a></li>
+  </ul>
+  <small>© 2026 Octavio Gamez</small>
+</footer>
+</body>
+</html>

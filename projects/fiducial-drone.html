@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiducial Drone | Octavio Gamez</title>
+  <meta name="description" content="A custom drone circuit board in KiCad, with an STM32 flight controller and an ESP32-P4 for vision.">
+  <meta property="og:title" content="Fiducial Drone | Octavio Gamez">
+  <meta property="og:description" content="A custom drone circuit board in KiCad, with an STM32 flight controller and an ESP32-P4 for vision.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="title">
+  <header class="top">
+    <a class="home-link" href="../index.html">Octavio Gamez</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../art.html">Art</a>
+      <a href="../index.html#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <div>
+    <h1>Fiducial Drone</h1>
+    <p>A drone circuit board I’m designing from scratch, with one processor to fly and a second one to see.</p>
+    <p class="meta">KiCad. 2026, in progress. <a href="https://github.com/AverageAtBest000/FiducialDrone">Design files on GitHub</a></p>
+  </div>
+</div>
+<main id="main">
+<article>
+  <p class="todo draft">Draft for you to check. I wrote this page from the schematic in your FiducialDrone repo. Put it in your own words, add a picture of the schematic or board, then delete this box.</p>
+  <figure>
+    <ol class="flow">
+      <li><b>Battery in</b>A TVS diode on the input absorbs voltage spikes.</li>
+      <li><b>5 V rail</b>A TPS62933 buck converter steps the battery down.</li>
+      <li><b>3.3 V rails</b>Separate supplies for the flight controller and the vision side, which can be switched off on its own.</li>
+      <li class="normal"><b>Flight controller</b>An STM32F405 runs the motors and keeps the drone stable.</li>
+      <li class="normal"><b>Vision</b>An ESP32-P4 with 16 MB of flash looks for fiducial markers.</li>
+    </ol>
+    <figcaption>How power moves through the board. The light green power stages are nearly finished. The dark processor blocks are next.</figcaption>
+  </figure>
+  <section class="split">
+    <h2>The problem</h2>
+    <div>
+      <p><span class="todo">What the drone is for, and what it does with fiducial markers (for example, finding its position from printed tags like AprilTags).</span></p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>What I did</h2>
+    <div>
+      <p>I’m designing the whole board in KiCad. So far that’s the power system: battery input and protection, a 5 V buck converter, and the 3.3 V supplies, including choosing the inductors, capacitors and feedback resistors that set each output voltage.</p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>One hard decision</h2>
+    <div>
+      <p>Flying and seeing are split across two chips. The STM32F405 is a common flight controller chip, and the ESP32-P4 has the speed for image processing. Each one gets its own 3.3 V supply, and the vision supply has its own enable pin. The cost is a bigger, more complicated board, with two chips to program that have to talk to each other.</p>
+      <p><span class="todo">Say why you chose two chips over one.</span></p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>The result</h2>
+    <div>
+      <p>The power schematic is close to done. Next are wiring up both processors, laying out the board, and getting it made.</p>
+    </div>
+  </section>
+  <p class="next">Next: <a href="signal-simulator.html">Signal chain simulator</a></p>
+</article>
+</main>
+
+<footer id="contact">
+  <h2>Get in touch</h2>
+  <p class="lead" style="margin-top:16px">Email is the best way to reach me.</p>
+  <ul>
+    <!-- Put your address in both places. Keep your phone number and home address off the site. -->
+    <li><a href="mailto:octaviogamez466@gmail.com">octaviogamez466@gmail.com</a></li>
+    <li><a href="https://github.com/AverageAtBest000">GitHub</a></li>
+    <li><a href="#contact"><span class="todo">Link your résumé PDF</span></a></li>
+  </ul>
+  <small>© 2026 Octavio Gamez</small>
+</footer>
+</body>
+</html>

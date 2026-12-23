@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Octavio Gamez</title>
+  <meta name="description" content="Projects in physics simulation, systems programming and robotics, and oil paintings, by Octavio Gamez.">
+  <meta property="og:title" content="Octavio Gamez">
+  <meta property="og:description" content="Projects in physics simulation, systems programming and robotics, and oil paintings, by Octavio Gamez.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/ascii.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hero">
+  <canvas id="ascii" aria-hidden="true"></canvas>
+  <header class="top">
+    <a data-clear class="home-link" href="index.html">Octavio Gamez</a>
+    <nav aria-label="Main">
+      <a data-clear href="index.html#projects">Projects</a>
+      <a data-clear href="art.html">Art</a>
+      <a data-clear href="index.html#about">About</a>
+      <a data-clear href="#contact">Contact</a>
+    </nav>
+  </header>
+  <div class="intro">
+    <!-- Patterns keep clear of anything marked data-clear -->
+    <div class="hello">
+      <h1 data-clear>Octavio Gamez</h1>
+      <p data-clear>I write software for physics and systems, and I paint in oils. I’m a Junior at 
+            the School for the Talented and Gifted, looking to grow my skills in robotics, mainly in the subsection electronics. I want to make cool stuff</p>
+    </div>
+    <div class="controls" data-clear hidden>
+      <button id="ascii-next" type="button">Next pattern</button>
+      <button id="ascii-pause" type="button">Pause</button>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul class="projects">
+      <li>
+        <h3><a href="projects/signal-simulator.html">Signal Chain Simulator</a></h3>
+        <p>Shows physicists how cables and electronics will distort a detector’s signal, before they have a detailed schematic.</p>
+        <span class="meta">Python, NumPy<br>2026</span>
+      </li>
+      <li>
+        <h3><a href="projects/unix-shell.html">Unix Shell</a></h3>
+        <p>A small Linux shell that reads every keystroke itself, with tab completion and its own Ctrl+C handling.</p>
+        <span class="meta">C, POSIX<br>2026</span>
+      </li>
+      <li>
+        <h3><a href="projects/bumblebee-intake.html">Bumblebee</a></h3>
+        <p>Code for a FTC robot, part of which contains a custom vision system buit on the apriltag API.</p>
+        <span class="meta"><span class="todo">Tools, year</span></span>
+      </li>
+      <li>
+        <h3><a href="projects/balancing-robot.html">Self-Balancing Robot</a></h3>
+        <p>A two-wheeled robot that stays upright on its own, with sensor drivers and a 500 Hz control loop written from scratch for an ESP32.</p>
+        <span class="meta">C++, ESP-IDF<br>2026</span>
+      </li>
+      <li>
+        <h3><a href="projects/fiducial-drone.html">Fiducial Drone</a></h3>
+        <p>A custom drone circuit board with an STM32 flight controller and an ESP32-P4 for vision. In progress.</p>
+        <span class="meta">KiCad<br>2026</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="art">
+    <h2>Oil paintings</h2>
+    <!-- Swap each .frame div for: <img src="assets/art/name.webp" width="…" height="…" alt="Describe the painting"> -->
+    <div class="wall">
+      <div class="frame wide"><span class="todo">Painting 1</span></div>
+      <div class="frame tall"><span class="todo">Painting 2</span></div>
+      <div class="frame wide last"><span class="todo">Painting 3</span></div>
+    </div>
+    <p><a href="art.html">See all the paintings</a></p>
+  </section>
+
+  <section id="about">
+    <div class="split">
+      <h2>About</h2>
+      <div>
+        <p><span class="todo">Two or three sentences: what you study, what you like working on, and why.</span></p>
+        <p>In summer 2026 I worked on the signal chain simulator during an internship at <span class="todo">ICR, spelled out, with your mentor’s name if they agree</span>.</p>
+        <p><span class="todo">One line on what you want to do next.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <h2>Get in touch</h2>
+  <p class="lead" style="margin-top:16px">Email is the best way to reach me.</p>
+  <ul>
+    <!-- Put your address in both places. Keep your phone number and home address off the site. -->
+    <li><a href="mailto:octaviogamez466@gmail.com">octaviogamez466@gmail.com</a></li>
+    <li><a href="https://github.com/AverageAtBest000">GitHub</a></li>
+    <li><a href="#contact"><span class="todo">Link your résumé PDF</span></a></li>
+  </ul>
+  <small>© 2026 Octavio Gamez</small>
+</footer>
+</body>
+</html>

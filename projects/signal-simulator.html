@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal chain simulator | Octavio Gamez</title>
+  <meta name="description" content="A Python tool that simulates how cables, amplifiers and digitizers change a particle detector pulse.">
+  <meta property="og:title" content="Signal chain simulator | Octavio Gamez">
+  <meta property="og:description" content="A Python tool that simulates how cables, amplifiers and digitizers change a particle detector pulse.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="title">
+  <header class="top">
+    <a class="home-link" href="../index.html">Octavio Gamez</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../art.html">Art</a>
+      <a href="../index.html#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <div>
+    <h1>Signal chain simulator</h1>
+    <p>What reaches a computer isn’t always what left the detector. This tool shows the difference while an experiment is still being planned.</p>
+    <p class="meta">Python, NumPy, SciPy. Summer 2026, with Desiree Martinez. <a href="https://github.com/AverageAtBest000/SignalProcessingSimulator">Code on GitHub</a></p>
+  </div>
+</div>
+<main id="main">
+<article>
+  <p class="todo draft">Draft for you to check. I wrote this page from your public repo. Put it in your own words, then delete this box.</p>
+  <figure>
+    <div class="stages">
+      <div><b>Leaves the detector</b><span class="meta">40 mV peak</span><svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 0.0L12.5 0.0L25.0 0.0L37.5 19.0L50.0 128.4L62.5 238.9L75.0 316.9L87.5 373.6L100.0 363.5L112.5 317.5L125.0 273.7L137.5 234.2L150.0 197.0L162.5 160.3L175.0 128.1L187.5 101.3L200.0 79.6L212.5 62.4L225.0 48.7L237.5 38.0L250.0 29.6L262.5 23.1L275.0 18.0L287.5 14.0L300.0 10.9L312.5 18.4L325.0 60.7L337.5 146.9L350.0 176.0L362.5 190.3L375.0 176.8L387.5 158.9L400.0 140.1L412.5 116.8L425.1 94.6L437.6 75.4L450.1 59.5L462.6 46.7L475.1 36.6L487.6 28.6L500.1 22.3L512.6 17.4L525.1 13.5L537.6 10.6L550.1 8.2L562.6 6.4L575.1 5.0L587.6 3.9L600.1 3.0L612.6 2.4L625.1 1.8L637.6 1.4L650.1 1.1L662.6 0.9L675.1 0.7L687.6 0.5L700.1 0.4L712.6 0.3L725.1 0.2L737.6 0.2L750.1 0.2L762.6 0.1L775.1 0.1L787.6 0.1L800.1 0.1L812.6 0.0L825.1 0.0L837.6 0.0L850.1 0.0L862.6 0.0L875.1 0.0L887.6 0.0L900.1 0.0L912.6 0.0L925.1 0.0L937.6 0.0L950.1 0.0L962.6 0.0L975.1 0.0L987.6 0.0L1000 0H0Z"/></svg></div>
+      <div><b>After 1 m of cable</b><span class="meta">19 mV peak</span><svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 0.0L12.5 0.0L25.0 0.0L37.5 0.0L50.0 0.7L62.5 0.9L75.0 1.9L87.5 40.6L100.0 101.4L112.5 140.5L125.0 177.7L137.5 183.8L150.0 165.9L162.5 142.8L175.0 122.0L187.5 104.6L200.0 86.2L212.5 69.4L225.0 55.2L237.5 43.6L250.0 34.4L262.5 27.0L275.0 21.2L287.5 16.7L300.0 13.1L312.5 10.4L325.0 8.3L337.5 6.7L350.0 6.4L362.5 20.0L375.0 60.4L387.5 83.5L400.0 92.6L412.5 90.8L425.1 80.4L437.6 73.3L450.1 62.2L462.6 51.0L475.1 40.9L487.6 32.5L500.1 25.7L512.6 20.2L525.1 15.9L537.6 12.4L550.1 9.8L562.6 7.7L575.1 6.0L587.6 4.8L600.1 3.8L612.6 3.0L625.1 2.4L637.6 1.9L650.1 1.5L662.6 1.2L675.1 1.0L687.6 0.8L700.1 0.7L712.6 0.6L725.1 0.5L737.6 0.4L750.1 0.4L762.6 0.3L775.1 0.3L787.6 0.3L800.1 0.2L812.6 0.2L825.1 0.2L837.6 0.2L850.1 0.2L862.6 0.2L875.1 0.2L887.6 0.2L900.1 0.2L912.6 0.2L925.1 0.2L937.6 0.2L950.1 0.2L962.6 0.2L975.1 0.2L987.6 0.2L1000 0H0Z"/></svg></div>
+      <div><b>After the amplifier</b><span class="meta">38 mV peak</span><svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 0.0L12.5 0.0L25.0 0.0L37.5 0.0L50.0 1.0L62.5 1.6L75.0 2.5L87.5 46.2L100.0 155.6L112.5 249.3L125.0 327.0L137.5 364.7L150.0 347.0L162.5 303.3L175.0 261.3L187.5 224.5L200.0 187.6L212.5 152.6L225.0 122.2L237.5 96.8L250.0 76.4L262.5 60.1L275.0 47.2L287.5 37.1L300.0 29.2L312.5 23.0L325.0 18.3L337.5 14.6L350.0 12.2L362.5 28.4L375.0 86.6L387.5 149.5L400.0 176.4L412.5 184.1L425.1 168.9L437.6 153.6L450.1 133.6L462.6 111.2L475.1 90.1L487.6 72.0L500.1 57.0L512.6 44.9L525.1 35.3L537.6 27.7L550.1 21.7L562.6 17.1L575.1 13.4L587.6 10.6L600.1 8.3L612.6 6.6L625.1 5.2L637.6 4.2L650.1 3.3L662.6 2.7L675.1 2.2L687.6 1.8L700.1 1.5L712.6 1.2L725.1 1.0L737.6 0.9L750.1 0.8L762.6 0.7L775.1 0.6L787.6 0.6L800.1 0.5L812.6 0.5L825.1 0.4L837.6 0.4L850.1 0.4L862.6 0.4L875.1 0.4L887.6 0.4L900.1 0.4L912.6 0.4L925.1 0.4L937.6 0.4L950.1 0.4L962.6 0.4L975.1 0.4L987.6 0.4L1000 0H0Z"/></svg></div>
+      <div><b>At the digitizer, after 5 m more</b><span class="meta">16 mV peak</span><svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 0.0L12.5 0.0L25.0 0.0L37.5 0.0L50.0 0.0L62.5 0.0L75.0 0.0L87.5 0.0L100.0 0.0L112.5 0.0L125.0 0.0L137.5 0.0L150.0 0.0L162.5 0.0L175.0 0.0L187.5 0.0L200.0 0.0L212.5 1.7L225.0 1.9L237.5 2.1L250.0 2.4L262.5 3.3L275.0 4.3L287.5 6.8L300.0 29.8L312.5 73.0L325.0 108.6L337.5 138.3L350.0 149.7L362.5 141.1L375.0 124.2L387.5 107.7L400.0 92.9L412.5 78.0L425.1 64.0L437.6 51.8L450.1 41.7L462.6 33.4L475.1 26.9L487.6 21.6L500.1 17.5L512.6 14.4L525.1 11.9L537.6 10.1L550.1 9.0L562.6 9.2L575.1 17.6L587.6 42.8L600.1 64.6L612.6 74.4L625.1 76.0L637.6 70.1L650.1 63.9L662.6 55.6L675.1 46.7L687.6 38.4L700.1 31.3L712.6 25.9L725.1 24.5L737.6 25.4L750.1 25.9L762.6 26.3L775.1 24.9L787.6 21.9L800.1 18.8L812.6 16.1L825.1 13.7L837.6 11.4L850.1 9.5L862.6 7.8L875.1 6.4L887.6 5.3L900.1 4.5L912.6 3.8L925.1 3.2L937.6 2.8L950.1 2.5L962.6 2.2L975.1 2.1L987.6 2.3L1000 0H0Z"/></svg></div>
+    </div>
+    <figcaption>The same two simulated pulses at four points in the chain. Every panel covers 120 ns and the same voltage range. The detector and amplifier panels show open-circuit voltage, before the next part loads them.</figcaption>
+  </figure>
+  <section class="split">
+    <h2>The problem</h2>
+    <div>
+      <p>Early in planning, physicists often sketch the path from detector to digitizer from experience. That can miss reflections from mismatched impedances and losses in long cables. A full SPICE simulation would catch them, but it needs a detailed schematic that doesn’t exist yet.</p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>What I did</h2>
+    <div>
+      <p>We modeled each part of the chain as a Python class: the photomultiplier tube, cables, connectors, splitters, amplifiers, discriminators and the digitizer. You connect the parts in order and look at the waveform after each one.</p>
+      <p><span class="todo">Say which parts you built yourself.</span></p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>One hard decision</h2>
+    <div>
+      <p>The simplest detector pulse is one smooth curve. We build it from single photoelectrons instead: their arrival times follow Poisson statistics, each gets a slightly different gain, and the small pulses are added up. It takes more computation, but the pulses vary from event to event as real ones do.</p>
+      <p><span class="todo">Check that this was the hard one, and say what you tried first.</span></p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>The result</h2>
+    <div>
+      <p>In the example above, a 40 mV pulse reaches the digitizer at 16 mV and about 31 ns later, even after a 2× amplifier. The next step is to compare simulated pulses with measured ones.</p>
+      <p><span class="todo">Add who uses it, or what your mentor said about it.</span></p>
+    </div>
+  </section>
+  <p class="next">Next: <a href="unix-shell.html">Unix shell</a></p>
+</article>
+</main>
+
+<footer id="contact">
+  <h2>Get in touch</h2>
+  <p class="lead" style="margin-top:16px">Email is the best way to reach me.</p>
+  <ul>
+    <!-- Put your address in both places. Keep your phone number and home address off the site. -->
+    <li><a href="mailto:octaviogamez466@gmail.com">octaviogamez466@gmail.com</a></li>
+    <li><a href="https://github.com/AverageAtBest000">GitHub</a></li>
+    <li><a href="#contact"><span class="todo">Link your résumé PDF</span></a></li>
+  </ul>
+  <small>© 2026 Octavio Gamez</small>
+</footer>
+</body>
+</html>
