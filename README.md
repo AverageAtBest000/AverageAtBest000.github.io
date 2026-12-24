@@ -1,6 +1,6 @@
 # Personal site template
 
-Plain HTML and CSS, plus one small script for the ASCII patterns on the home page. No build step. Open `index.html` in a browser to see it.
+Plain HTML and CSS, plus one small script for the ASCII patterns in the background. No build step. Open `index.html` in a browser to see it.
 
 ## Fill it in
 
@@ -21,11 +21,11 @@ When you fill one in, remove the `<span class="todo">` around it. The header and
 | `art.html` | Painting gallery |
 | `404.html` | Shown by GitHub Pages for broken links |
 | `css/style.css` | All styling; colors and fonts are at the top |
-| `js/ascii.js` | The ASCII patterns on the home page |
+| `js/ascii.js` | The ASCII patterns behind every page |
 
 ## The ASCII patterns
 
-`js/ascii.js` draws the patterns on the home page. The characters, size and timing are the constants at the top, and each pattern is one short function in `PATTERNS`. The colors are `--tone-1` to `--tone-4` in the `#ascii` rule in `css/style.css`. Visitors can pause the motion, and it starts paused for anyone who has reduced motion turned on.
+`js/ascii.js` draws the patterns behind every page: faded everywhere, except full strength behind the home page's header. `FAINT` sets how faded. The characters, size and timing are the constants at the top, and each pattern is one short function in `PATTERNS`. The colors are `--tone-1` to `--tone-4` in the `#ascii` rule in `css/style.css`. Visitors can pause the motion on the home page, which pauses it on the other pages too, and it starts paused for anyone who has reduced motion turned on.
 
 ## Put it online
 

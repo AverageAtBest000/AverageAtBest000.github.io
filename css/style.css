@@ -58,13 +58,21 @@ figcaption,.meta{font:1rem/1.45 var(--sans);color:var(--soft)}
 .todo:first-child{margin-left:0}
 .draft{font:1rem/1.45 var(--sans);display:block;padding:14px 18px;margin-bottom:40px;max-width:none}
 
+/* ---------- ASCII background ---------- */
+/* js/ascii.js draws the patterns behind every page: faded everywhere, except full strength behind the home header.
+   Tones go from faint to strong. */
+#ascii{position:fixed;top:0;left:0;z-index:-1;pointer-events:none;max-width:none;--tone-1:light-dark(var(--sage),#2a5a59);--tone-2:var(--moss);--tone-3:light-dark(var(--pine),var(--sage));--tone-4:light-dark(var(--night),#eef6f3)}
+/* The bands' color sits under the patterns, so the patterns show on them too */
+.title,footer{position:relative}
+.title::before,footer::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--band)}
+
 /* ---------- Header, footer ---------- */
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;padding:14px var(--gutter);font:500 1.0625rem/1.4 var(--sans)}
 .top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .top a:hover,.top [aria-current]{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:.14em;text-decoration-color:currentColor}
 nav{display:flex;gap:clamp(18px,3vw,32px)}
 .home-link{font-weight:700}
-footer{background:var(--band);color:var(--on-band);padding:clamp(40px,6vw,80px) var(--gutter) 32px}
+footer{color:var(--on-band);padding:clamp(40px,6vw,80px) var(--gutter) 32px}
 footer a:hover{background:var(--sage);color:var(--night)}
 footer a{text-decoration-color:var(--sage)}
 footer .lead{font-size:1.25rem}
@@ -76,11 +84,9 @@ footer small{font:1rem/1.4 var(--sans)}
 .hero{background:var(--band);color:var(--on-band)}
 .intro{padding:clamp(28px,5vw,72px) var(--gutter) clamp(28px,4vw,52px);display:grid;gap:20px clamp(32px,6vw,96px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
 .intro p{font-size:1.25rem;line-height:1.5}
-/* The home header fills most of the first screen. js/ascii.js draws the patterns behind the whole page:
-   full strength behind the header, faded everywhere else. */
+/* The home header fills most of the first screen */
 .hero{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(400px,90vh,860px);background:transparent}
 .hero>*{position:relative}
-#ascii{position:fixed;top:0;left:0;z-index:-1;pointer-events:none;max-width:none;--tone-1:#2a5a59;--tone-2:var(--moss);--tone-3:var(--sage);--tone-4:#eef6f3}
 .hero .intro{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 48px;padding-bottom:clamp(28px,4vw,48px)}
 .hello{max-width:35rem}
 .hello h1{margin-bottom:18px}
@@ -151,7 +157,7 @@ main>section:last-child{padding-bottom:clamp(56px,8vw,112px)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px clamp(32px,6vw,96px)}
 
 /* ---------- Project pages ---------- */
-.title{background:var(--band);color:var(--on-band)}
+.title{color:var(--on-band)}
 .title>div{padding:clamp(28px,5vw,64px) var(--gutter) clamp(32px,5vw,64px)}
 .title p{font-size:1.25rem;margin-top:20px}
 .title .meta{color:inherit;font-size:1.0625rem}

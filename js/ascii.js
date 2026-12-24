@@ -1,4 +1,4 @@
-// Dithered ASCII patterns behind the home page: full strength behind the header, faded everywhere else.
+// Dithered ASCII patterns behind every page: faded everywhere, except full strength behind the home page's header.
 // Each pattern is a function that returns a brightness from 0 to 1 for a point and a time.
 // Ordered dithering turns that brightness into four tones, and each tone has its own characters.
 // The tone colors are --tone-1 to --tone-4 in css/style.css.
@@ -9,7 +9,7 @@ const TONES = [".:", "+x", "xX", "#@"]; // characters for each tone, dark to lig
 const FPS = 15;
 const SECONDS_EACH = 14;                // time on each pattern
 const DISSOLVE = 2;                     // seconds to change from one to the next
-const FAINT = 0.2;                      // opacity of the patterns below the header (0 to 1)
+const FAINT = 0.2;                      // opacity of the patterns outside the home header (0 to 1)
 
 /* ---------- Helpers ---------- */
 const { sin, cos, abs, hypot, atan2, log, floor, min, max, PI } = Math;
@@ -76,7 +76,7 @@ const PATTERNS = [
 
 /* ---------- Drawing ---------- */
 // The canvas is fixed to the window. The patterns stay put while the page scrolls over them,
-// and the header's bright, text-clearing mask moves with the header.
+// and the home header's bright, text-clearing mask moves with the header. Other pages have no .hero or buttons.
 const canvas = document.getElementById("ascii");
 const hero = document.querySelector(".hero");
 const nextButton = document.getElementById("ascii-next");
@@ -90,6 +90,18 @@ let lights;                             // pattern brightness of every cell on s
 let clock = 0, last = 0, timer = 0, pending = false;
 let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Carry the pattern's time and the visitor's pause choice from page to page
+function restore() {
+  try {
+    clock = Number(sessionStorage.getItem("ascii-clock")) || 0;
+    const choice = sessionStorage.getItem("ascii-playing");
+    if (choice) playing = choice === "yes";
+  } catch {}   // storage can be blocked; the pattern then starts fresh on each page
+}
+function remember(key, value) {
+  try { sessionStorage.setItem(key, value); } catch {}
+}
+
 // Draw every character once in its color, then copy it from there
 function makeSprites() {
   const style = getComputedStyle(canvas);
@@ -102,7 +114,8 @@ function makeSprites() {
   pen.textAlign = "center";
   pen.textBaseline = "middle";
   TONES.forEach((pair, tone) => [...pair].forEach((char, i) => {
-    pen.fillStyle = style.getPropertyValue(`--tone-${tone + 1}`);
+    canvas.style.color = `var(--tone-${tone + 1})`;   // read back as color, so light-dark() is resolved
+    pen.fillStyle = style.color;
     pen.fillText(char, (tone * 2 + i + 0.5) * CELL_W, CELL_H / 2 + 1);
   }));
 }
@@ -140,15 +153,15 @@ function resize() {
   canvas.height = rows * CELL_H * ratio;
   canvas.style.width = columns * CELL_W + "px";
   canvas.style.height = rows * CELL_H + "px";
-  // Placed by the header's size, so the top of the page looks the same as before
-  const heroW = hero.clientWidth, heroH = hero.clientHeight;
+  // Placed by the home header's size. Other pages use the size it would have, so the pattern stays put between pages.
+  const heroW = width, heroH = hero ? hero.clientHeight : min(860, max(400, height * 0.9));
   const wide = heroW > 760;
   centerX = heroW * (wide ? 0.66 : 0.5);
   centerY = heroH * (wide ? 0.45 : 0.32);
   scale = wide ? heroH * 0.55 : heroW * 0.55;
   lights = new Float32Array(columns * rows);
   makeSprites();
-  makeRoom();
+  if (hero) makeRoom();
   shade();
   paint();
 }
@@ -168,12 +181,12 @@ function shade() {
 function paint() {
   pending = false;
   const w = CELL_W * ratio, h = CELL_H * ratio;
-  const heroTop = hero.getBoundingClientRect().top;
+  const heroTop = hero ? hero.getBoundingClientRect().top : 0;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   let alpha = -1;
   for (let j = 0; j < rows; j++) {
     const k = floor(((j + 0.5) * CELL_H - heroTop) / CELL_H);   // row of the header's mask
-    const inHero = k >= 0 && k < roomRows;
+    const inHero = hero && k >= 0 && k < roomRows;
     for (let i = 0; i < columns; i++) {
       const open = inHero ? room[k * columns + i] : 1;
       if (open < 0.02) continue;
@@ -202,25 +215,37 @@ function tick() {
 // Run only while playing and while the tab is showing
 function update() {
   clearInterval(timer);
-  pauseButton.textContent = playing ? "Pause" : "Play";
+  if (pauseButton) pauseButton.textContent = playing ? "Pause" : "Play";
   if (playing && !document.hidden) {
     last = performance.now();
     timer = setInterval(tick, 1000 / FPS);
   }
 }
 
-pauseButton.addEventListener("click", () => { playing = !playing; update(); });
-nextButton.addEventListener("click", () => {
-  const nextTurn = (floor((clock + DISSOLVE) / SECONDS_EACH) + 1) * SECONDS_EACH;
-  clock = playing ? nextTurn - DISSOLVE : nextTurn;
-  shade();
-  paint();
-});
-nextButton.parentElement.hidden = false;
-// Repaint on scroll so the header's mask follows the header smoothly
-addEventListener("scroll", () => { if (!pending) { pending = true; requestAnimationFrame(paint); } }, { passive: true });
+if (hero) {
+  pauseButton.addEventListener("click", () => {
+    playing = !playing;
+    remember("ascii-playing", playing ? "yes" : "no");
+    update();
+  });
+  nextButton.addEventListener("click", () => {
+    const nextTurn = (floor((clock + DISSOLVE) / SECONDS_EACH) + 1) * SECONDS_EACH;
+    clock = playing ? nextTurn - DISSOLVE : nextTurn;
+    shade();
+    paint();
+  });
+  nextButton.parentElement.hidden = false;
+  // Repaint on scroll so the header's mask follows the header smoothly
+  addEventListener("scroll", () => { if (!pending) { pending = true; requestAnimationFrame(paint); } }, { passive: true });
+  new ResizeObserver(resize).observe(hero);
+}
 addEventListener("resize", resize);
-new ResizeObserver(resize).observe(hero);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", resize);
 document.addEventListener("visibilitychange", update);
+addEventListener("pagehide", () => remember("ascii-clock", clock));
+// Coming back with the browser's back button can show a stored copy of the page, so catch it up
+addEventListener("pageshow", (event) => { if (event.persisted) { restore(); resize(); update(); } });
 document.fonts.ready.then(resize);
+restore();
+resize();
 update();
