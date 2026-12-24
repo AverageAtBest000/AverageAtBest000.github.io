@@ -1,4 +1,4 @@
-// Dithered ASCII patterns behind the home page header.
+// Dithered ASCII patterns behind the home page: full strength behind the header, faded everywhere else.
 // Each pattern is a function that returns a brightness from 0 to 1 for a point and a time.
 // Ordered dithering turns that brightness into four tones, and each tone has its own characters.
 // The tone colors are --tone-1 to --tone-4 in css/style.css.
@@ -9,6 +9,7 @@ const TONES = [".:", "+x", "xX", "#@"]; // characters for each tone, dark to lig
 const FPS = 15;
 const SECONDS_EACH = 14;                // time on each pattern
 const DISSOLVE = 2;                     // seconds to change from one to the next
+const FAINT = 0.2;                      // opacity of the patterns below the header (0 to 1)
 
 /* ---------- Helpers ---------- */
 const { sin, cos, abs, hypot, atan2, log, floor, min, max, PI } = Math;
@@ -74,15 +75,19 @@ const PATTERNS = [
 ];
 
 /* ---------- Drawing ---------- */
+// The canvas is fixed to the window. The patterns stay put while the page scrolls over them,
+// and the header's bright, text-clearing mask moves with the header.
 const canvas = document.getElementById("ascii");
-const hero = canvas.parentElement;
+const hero = document.querySelector(".hero");
 const nextButton = document.getElementById("ascii-next");
 const pauseButton = document.getElementById("ascii-pause");
 const ctx = canvas.getContext("2d");
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 
-let columns, rows, scale, centerX, centerY, room, sprites, ratio;
-let clock = 0, last = 0, timer = 0, visible = true;
+let columns, rows, scale, centerX, centerY, sprites, ratio;
+let room, glow, roomRows;               // header mask: how much pattern each cell may show, and how bright
+let lights;                             // pattern brightness of every cell on screen
+let clock = 0, last = 0, timer = 0, pending = false;
 let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Draw every character once in its color, then copy it from there
@@ -102,25 +107,32 @@ function makeSprites() {
   }));
 }
 
-// How much pattern each cell may show: none behind text, fading in around it
+// The header's mask, measured from its top left corner.
+// room: none behind text, fading in around it. glow: full brightness in the header, fading to FAINT below it.
 function makeRoom() {
   const box = hero.getBoundingClientRect();
-  const text = [...hero.querySelectorAll("[data-clear]")].map((e) => e.getBoundingClientRect());
-  room = new Float32Array(columns * rows);
-  for (let j = 0; j < rows; j++) for (let i = 0; i < columns; i++) {
-    const x = box.left + (i + 0.5) * CELL_W, y = box.top + (j + 0.5) * CELL_H;
+  const text = [...hero.querySelectorAll("[data-clear]")].map((e) => {
+    const r = e.getBoundingClientRect();
+    return { left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top };
+  });
+  roomRows = Math.ceil((box.height + 60) / CELL_H);
+  room = new Float32Array(columns * roomRows);
+  glow = new Float32Array(columns * roomRows);
+  for (let j = 0; j < roomRows; j++) for (let i = 0; i < columns; i++) {
+    const x = (i + 0.5) * CELL_W, y = (j + 0.5) * CELL_H;
     const ragged = 90 * noise(x / 70, y / 70, 1) - 45;   // so the clearing has no straight edges
-    let open = smooth(0, 120, box.bottom - y + ragged);
+    let open = 1;
     for (const r of text) {
       const d = hypot(max(r.left - x, 0, x - r.right), max(r.top - y, 0, y - r.bottom));
       open = min(open, smooth(12, 150, d + (d > 12 ? ragged : 0)));
     }
     room[j * columns + i] = open;
+    glow[j * columns + i] = FAINT + (1 - FAINT) * smooth(0, 120, box.height - y + ragged);
   }
 }
 
 function resize() {
-  const width = hero.clientWidth, height = hero.clientHeight;
+  const width = document.documentElement.clientWidth, height = innerHeight;
   ratio = min(2, devicePixelRatio || 1);
   columns = Math.ceil(width / CELL_W);
   rows = Math.ceil(height / CELL_H);
@@ -128,32 +140,54 @@ function resize() {
   canvas.height = rows * CELL_H * ratio;
   canvas.style.width = columns * CELL_W + "px";
   canvas.style.height = rows * CELL_H + "px";
-  const wide = width > 760;
-  centerX = width * (wide ? 0.66 : 0.5);
-  centerY = height * (wide ? 0.45 : 0.32);
-  scale = wide ? height * 0.55 : width * 0.55;
+  // Placed by the header's size, so the top of the page looks the same as before
+  const heroW = hero.clientWidth, heroH = hero.clientHeight;
+  const wide = heroW > 760;
+  centerX = heroW * (wide ? 0.66 : 0.5);
+  centerY = heroH * (wide ? 0.45 : 0.32);
+  scale = wide ? heroH * 0.55 : heroW * 0.55;
+  lights = new Float32Array(columns * rows);
   makeSprites();
   makeRoom();
-  draw();
+  shade();
+  paint();
 }
 
-function draw() {
+// Work out each cell's pattern brightness for the current time
+function shade() {
   const turn = clock / SECONDS_EACH, index = floor(turn);
   const now = PATTERNS[index % PATTERNS.length], next = PATTERNS[(index + 1) % PATTERNS.length];
   const change = clamp(((turn - index) * SECONDS_EACH - (SECONDS_EACH - DISSOLVE)) / DISSOLVE);
-  const w = CELL_W * ratio, h = CELL_H * ratio;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
   for (let j = 0; j < rows; j++) for (let i = 0; i < columns; i++) {
-    const open = room[j * columns + i];
-    if (open < 0.02) continue;
     const pattern = change > table[(i * 73 + j * 179) & 511] ? next : now;
-    const light = clamp(pattern(((i + 0.5) * CELL_W - centerX) / scale, ((j + 0.5) * CELL_H - centerY) / scale, clock + 20)) * open;
-    const level = light * 4.3 + BAYER[(j & 3) * 4 + (i & 3)] - 0.5;
-    const tone = min(4, floor(level + 0.5));
-    if (tone < 1) continue;
-    const second = (i + j) & 1;
-    ctx.drawImage(sprites, ((tone - 1) * 2 + second) * w, 0, w, h, i * w, j * h, w, h);
+    lights[j * columns + i] = clamp(pattern(((i + 0.5) * CELL_W - centerX) / scale, ((j + 0.5) * CELL_H - centerY) / scale, clock + 20));
   }
+}
+
+// Turn brightness into characters, with the header's mask wherever the header is on screen
+function paint() {
+  pending = false;
+  const w = CELL_W * ratio, h = CELL_H * ratio;
+  const heroTop = hero.getBoundingClientRect().top;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  let alpha = -1;
+  for (let j = 0; j < rows; j++) {
+    const k = floor(((j + 0.5) * CELL_H - heroTop) / CELL_H);   // row of the header's mask
+    const inHero = k >= 0 && k < roomRows;
+    for (let i = 0; i < columns; i++) {
+      const open = inHero ? room[k * columns + i] : 1;
+      if (open < 0.02) continue;
+      const light = lights[j * columns + i] * open;
+      const level = light * 4.3 + BAYER[(j & 3) * 4 + (i & 3)] - 0.5;
+      const tone = min(4, floor(level + 0.5));
+      if (tone < 1) continue;
+      const a = inHero ? glow[k * columns + i] : FAINT;
+      if (a !== alpha) ctx.globalAlpha = alpha = a;
+      const second = (i + j) & 1;
+      ctx.drawImage(sprites, ((tone - 1) * 2 + second) * w, 0, w, h, i * w, j * h, w, h);
+    }
+  }
+  ctx.globalAlpha = 1;
 }
 
 /* ---------- Playing ---------- */
@@ -161,14 +195,15 @@ function tick() {
   const now = performance.now();
   clock += min((now - last) / 1000, 0.2);
   last = now;
-  draw();
+  shade();
+  paint();
 }
 
-// Run only while playing and on screen
+// Run only while playing and while the tab is showing
 function update() {
   clearInterval(timer);
   pauseButton.textContent = playing ? "Pause" : "Play";
-  if (playing && visible) {
+  if (playing && !document.hidden) {
     last = performance.now();
     timer = setInterval(tick, 1000 / FPS);
   }
@@ -178,10 +213,14 @@ pauseButton.addEventListener("click", () => { playing = !playing; update(); });
 nextButton.addEventListener("click", () => {
   const nextTurn = (floor((clock + DISSOLVE) / SECONDS_EACH) + 1) * SECONDS_EACH;
   clock = playing ? nextTurn - DISSOLVE : nextTurn;
-  draw();
+  shade();
+  paint();
 });
 nextButton.parentElement.hidden = false;
+// Repaint on scroll so the header's mask follows the header smoothly
+addEventListener("scroll", () => { if (!pending) { pending = true; requestAnimationFrame(paint); } }, { passive: true });
+addEventListener("resize", resize);
 new ResizeObserver(resize).observe(hero);
-new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(hero);
+document.addEventListener("visibilitychange", update);
 document.fonts.ready.then(resize);
 update();

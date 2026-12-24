@@ -76,10 +76,11 @@ footer small{font:1rem/1.4 var(--sans)}
 .hero{background:var(--band);color:var(--on-band)}
 .intro{padding:clamp(28px,5vw,72px) var(--gutter) clamp(28px,4vw,52px);display:grid;gap:20px clamp(32px,6vw,96px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
 .intro p{font-size:1.25rem;line-height:1.5}
-/* The home header fills most of the first screen. js/ascii.js draws the patterns behind it. */
-.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(400px,90vh,860px);background:var(--night)}
+/* The home header fills most of the first screen. js/ascii.js draws the patterns behind the whole page:
+   full strength behind the header, faded everywhere else. */
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(400px,90vh,860px);background:transparent}
 .hero>*{position:relative}
-#ascii{position:absolute;top:0;left:0;max-width:none;--tone-1:#2a5a59;--tone-2:var(--moss);--tone-3:var(--sage);--tone-4:#eef6f3}
+#ascii{position:fixed;top:0;left:0;z-index:-1;pointer-events:none;max-width:none;--tone-1:#2a5a59;--tone-2:var(--moss);--tone-3:var(--sage);--tone-4:#eef6f3}
 .hero .intro{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 48px;padding-bottom:clamp(28px,4vw,48px)}
 .hello{max-width:35rem}
 .hello h1{margin-bottom:18px}
@@ -92,7 +93,7 @@ section{padding:clamp(48px,7vw,104px) var(--gutter) 0}
 main>section:last-child{padding-bottom:clamp(56px,8vw,112px)}
 /* Project cards: the whole card is the link (see h3 a::after) */
 .projects{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-.card{position:relative;display:flex;flex-direction:column;background:color-mix(in srgb,var(--pine) 22%,var(--bg));border:1px solid color-mix(in srgb,var(--sage) 22%,transparent);border-radius:6px;overflow:hidden;transition:border-color .2s,transform .2s}
+.card{position:relative;display:flex;flex-direction:column;background:color-mix(in srgb,color-mix(in srgb,var(--pine) 22%,var(--bg)) 85%,transparent);border:1px solid color-mix(in srgb,var(--sage) 22%,transparent);border-radius:6px;overflow:hidden;transition:border-color .2s,transform .2s}
 .card:hover,.card:focus-within{border-color:var(--sage);transform:translateY(-3px)}
 .card.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .thumb{background:var(--pine);aspect-ratio:16/9;display:grid;place-items:center;position:relative;border-bottom:1px solid color-mix(in srgb,var(--sage) 22%,transparent)}
