@@ -99,6 +99,7 @@ main>section:last-child{padding-bottom:clamp(56px,8vw,112px)}
 .thumb{background:var(--pine);aspect-ratio:16/9;display:grid;place-items:center;position:relative;border-bottom:1px solid color-mix(in srgb,var(--sage) 22%,transparent)}
 .featured .thumb{aspect-ratio:auto;min-height:300px;border-bottom:0;border-right:1px solid color-mix(in srgb,var(--sage) 22%,transparent);padding:32px 28px 56px}
 .thumb svg{width:100%;height:100%}
+.thumb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .featured .thumb svg{height:220px;align-self:end}
 .thumb .legend{position:absolute;left:28px;bottom:18px;margin:0;font:.875rem/1.3 var(--sans);color:var(--sage);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .legend span{display:inline-block;width:14px;height:10px}
