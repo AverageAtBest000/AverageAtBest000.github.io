@@ -9,7 +9,7 @@ const TONES = [".:", "+x", "xX", "#@"]; // characters for each tone, dark to lig
 const FPS = 15;
 const SECONDS_EACH = 14;                // time on each pattern
 const DISSOLVE = 2;                     // seconds to change from one to the next
-const FAINT = 0.2;                      // opacity of the patterns outside the home header (0 to 1)
+const FAINT = 0.06;                     // opacity of the patterns outside the home header (0 to 1)
 
 /* ---------- Helpers ---------- */
 const { sin, cos, abs, hypot, atan2, log, floor, min, max, PI } = Math;
