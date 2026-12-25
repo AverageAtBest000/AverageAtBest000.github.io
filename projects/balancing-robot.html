@@ -19,61 +19,15 @@
     <a class="home-link" href="../index.html">Octavio Gamez</a>
     <nav aria-label="Main">
       <a href="../index.html#projects">Projects</a>
-      <a href="../art.html">Art</a>
       <a href="../index.html#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
   <div>
     <h1>Self-Balancing Robot</h1>
-    <p>A two-wheeled robot that stays upright by driving its wheels under itself, 500 times a second.</p>
-    <p class="meta">C++, ESP-IDF, FreeRTOS on an ESP32. 2026. <a href="https://github.com/AverageAtBest000/NeuralNetRobot">Code on GitHub</a></p>
   </div>
 </div>
-<main id="main">
-<article>
-  <p class="todo draft">Draft for you to check. I wrote this page from your NeuralNetRobot repo. Put it in your own words, add a photo or video, then delete this box.</p>
-  <figure>
-    <ol class="flow">
-      <li><b>Wake up</b>A timer wakes the control loop every 2 ms.</li>
-      <li><b>Read the IMU</b>The accelerometer gives the tilt angle, the gyro gives how fast it’s tipping.</li>
-      <li><b>Estimate tilt</b>A complementary filter trusts the gyro 99.5% and the accelerometer 0.5%.</li>
-      <li class="normal"><b>Pick a lean</b>Every 20 ms, wheel encoders give the speed and a PI loop picks a target lean of up to 6°.</li>
-      <li><b>Drive the wheels</b>A PD loop turns the tilt error into motor power. Past 35° the motors cut out.</li>
-    </ol>
-    <figcaption>One pass of the control loop. The light green steps run every 2 ms. The dark step is a slower outer loop that only runs on every tenth pass.</figcaption>
-  </figure>
-  <section class="split">
-    <h2>The problem</h2>
-    <div>
-      <p>A robot on two wheels is an upside-down pendulum: left alone, it falls over. The only way to stay up is to keep moving the wheels back under its center of mass, faster than it can tip.</p>
-      <p><span class="todo">Say why you wanted to build it, and what the name NeuralNetRobot means for where it’s going.</span></p>
-    </div>
-  </section>
-  <section class="split">
-    <h2>What I did</h2>
-    <div>
-      <p>I wrote the drivers for every part myself on ESP-IDF: an MPU6500 IMU, two GA12N20 gear motors with quadrature encoders through a TB6612 motor driver, and three VL53L0X distance sensors. The distance sensors all start at the same I2C address, so the code powers them up one at a time and gives each a new address.</p>
-      <p>Then I wrote the control loop. It uses the gyro’s rotation rate directly as the derivative term, instead of differentiating a noisy angle.</p>
-    </div>
-  </section>
-  <section class="split">
-    <h2>One hard decision</h2>
-    <div>
-      <p>Holding the robot at exactly 0° isn’t enough: it balances, but drifts across the floor. To move, or to stop moving, it has to lean first. So I split the controller into two loops. The fast inner loop only holds a target angle, and a slower outer loop watches wheel speed and chooses that angle. The cost is two sets of gains to tune, and limits on both so the outer loop can’t lean the robot into a fall.</p>
-      <p><span class="todo">Add a bug this caused and how you found it.</span></p>
-    </div>
-  </section>
-  <section class="split">
-    <h2>The result</h2>
-    <div>
-      <p>The sensor drivers and both control loops are written. Next are measuring the real wheel size and encoder counts, tuning the gains, and using the distance sensors to avoid obstacles.</p>
-      <p><span class="todo">Say how well it balances now, with a number if you have one.</span></p>
-    </div>
-  </section>
-  <p class="next">Next: <a href="fiducial-drone.html">Fiducial Drone</a></p>
-</article>
-</main>
+<main id="main"></main>
 
 <footer id="contact">
   <h2>Get in touch</h2>
@@ -82,7 +36,6 @@
     <!-- Put your address in both places. Keep your phone number and home address off the site. -->
     <li><a href="mailto:octaviogamez466@gmail.com">octaviogamez466@gmail.com</a></li>
     <li><a href="https://github.com/AverageAtBest000">GitHub</a></li>
-    <li><a href="#contact"><span class="todo">Link your résumé PDF</span></a></li>
   </ul>
   <small>© 2026 Octavio Gamez</small>
 </footer>

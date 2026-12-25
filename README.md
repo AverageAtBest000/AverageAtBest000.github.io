@@ -12,13 +12,8 @@ When you fill one in, remove the `<span class="todo">` around it. The header and
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Intro, projects, paintings, about, contact |
-| `projects/signal-simulator.html` | Drafted from the public repo; check it |
-| `projects/unix-shell.html` | Drafted from the public repo; check it |
-| `projects/bumblebee-intake.html` | Blank project page; copy it for new projects |
-| `projects/balancing-robot.html` | Drafted from the NeuralNetRobot repo; check it |
-| `projects/fiducial-drone.html` | Drafted from the FiducialDrone schematic; check it |
-| `art.html` | Painting gallery |
+| `index.html` | Intro, projects, about, contact |
+| `projects/*.html` | One page per project. Each has only its title for now; put the content inside `<main id="main">` |
 | `404.html` | Shown by GitHub Pages for broken links |
 | `css/style.css` | All styling; colors and fonts are at the top |
 | `js/ascii.js` | The ASCII patterns behind every page |
